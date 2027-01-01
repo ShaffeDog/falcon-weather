@@ -1,21 +1,14 @@
-# Falcon Weather — iPhone installable web app
+# Falcon Weather
 
-Permanent URL: https://shaffedog.github.io/falcon-weather/
+Live site: https://falconweather.io
 
-Denver, Colorado is the default location. Forecasts, hourly forecasts, observations and active alerts are retrieved from the official National Weather Service API (`api.weather.gov`). If NWS forecasts are unavailable, the app uses Open-Meteo's best-match forecast model as a weather-only fallback. City search uses Open-Meteo's geocoding endpoint.
+Falcon Weather is a responsive, installable web app with a seven-day forecast, expandable hourly outlooks, wind information, outdoor-time suggestions, weather-based clothing and driving guidance, nearby-road resources, and a trip planner.
+
+## Forecasts and trip planning
+- The National Weather Service is the primary forecast source. Open-Meteo is available as an alternate source; illustrative preview data is labeled as such.
+- Trip planning uses public geocoding, routing, weather, and OpenStreetMap facility data. Drive times exclude live traffic, and the route planner does not account for truck restrictions.
+- Road conditions link to state 511 resources and map providers; availability and coverage vary by location.
+- Third-party services and mapped amenities may be unavailable or incomplete. Verify active warnings at weather.gov and road conditions with the relevant state 511 service.
 
 ## Install on iPhone
-1. Put these files on an HTTPS static host (for example GitHub Pages, Netlify, or another static web host). Service workers and Add to Home Screen require HTTPS (localhost is the development exception).
-2. Open the hosted URL in Safari on the iPhone.
-3. Tap Share → Add to Home Screen → Add.
-
-## Notes
-- The package is a Progressive Web App (PWA), not a signed native iOS app. It installs from Safari and opens in a standalone app-like window.
-- NWS API requests need internet access. The app caches its shell, not live weather.
-- The alternate forecast is also an external service and needs internet access. NWS alerts are not available while using the alternate forecast; check weather.gov for official warnings.
-- Clothing and vehicle tips are general guidance derived from forecast conditions, not live road or traffic reports. Check local DOT/511 reports before traveling.
-- The interstate panel identifies nearby roads using OpenStreetMap and links to the FHWA State DOT/511 directory for official road conditions and reported travel times where available. DOT/511 systems vary by state; the app does not fabricate times or display those state reports inline.
-- The outdoor weather window uses forecast hourly temperature, precipitation, wind, and daylight to suggest a favorable 2–3 hour period. It is guidance, not a guarantee; each daily forecast also shows its suggested window when hourly data is available.
-- Plan Your Trip uses Open-Meteo geocoding/forecasts, OSRM route estimates, and OpenStreetMap amenities. Route times do not include live traffic; mapped fuel, restroom, and rest-area details may be incomplete. The map displays route geometry and mapped stops and credits OpenStreetMap contributors.
-- NWS API responses may be delayed or unavailable during service interruptions. Observation data is the latest available nearby station observation; if unavailable, the current panel falls back to the latest forecast period.
-- This is a general-purpose informational app, not an emergency alerting service. Always verify critical warnings at weather.gov and follow local authorities.
+Open the site in Safari, tap Share, then choose **Add to Home Screen**. Falcon Weather is a progressive web app, not a signed native iOS app.

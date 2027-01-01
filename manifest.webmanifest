@@ -1,13 +1,9 @@
 {
   "name": "Falcon Weather",
   "short_name": "Falcon",
-  "description": "Weather and traffic updates for you, by you.",
+  "description": "Live National Weather Service forecasts",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#09090b",
-  "theme_color": "#301018",
-  "icons": [
-    {"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
-    {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
-  ]
+  "background_color": "#090909",
+  "theme_color": "#090909"
 }

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>Forecast Sources — Falcon Weather</title>
+<style>
+:root{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff5f5;background:#090909;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0}
+.app{max-width:900px;margin:auto;padding:25px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:850;font-size:22px}
+.mark{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#7a151f;font-size:24px}
+.back{padding:9px 12px;border:1px solid #4a2024;border-radius:9px;background:#242124;color:#fff;text-decoration:none;font-size:13px;font-weight:700}
+.intro{max-width:720px;color:#bac7da;line-height:1.7;margin:0 0 20px}
+.sources{display:grid;gap:14px}
+.source{padding:20px;border:1px solid #4a2024;border-radius:14px;background:#171717}
+.source-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.source h2{margin:0;font-size:20px}
+.badge{padding:6px 9px;border-radius:999px;background:#7a151f;color:#fff;font-size:11px;font-weight:800;letter-spacing:.5px}
+.source p{margin:7px 0;color:#bac7da;line-height:1.65}
+.source strong{color:#fff5f5}
+.footer{border-top:1px solid #4a2024;margin-top:24px;padding-top:16px;color:#91a6c4;font-size:12px}
+@media(max-width:700px){.app{padding:16px}.top{align-items:flex-start}.brand{font-size:18px}.source-header{align-items:flex-start}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <div class="brand"><span class="mark">ϟ</span> FALCON WEATHER</div>
+    <a class="back" href="index.html">← Back to weather</a>
+  </header>
+  <h1>Forecast Sources</h1>
+  <p class="intro">Falcon Weather can use multiple forecast sources. NWS is the default because it provides official US government forecasts, but the alternatives can help with coverage and previewing.</p>
+  <section class="sources">
+    <article class="source">
+      <div class="source-header"><h2>National Weather Service (NWS)</h2><span class="badge">PRIMARY</span></div>
+      <p><strong>What it does:</strong> Uses NOAA/NWS point forecasts, hourly forecasts, and active weather alerts for the selected US location.</p>
+      <p><strong>Why it is useful:</strong> It is the official US forecast source and is especially useful for official warnings, watches, advisories, and location-specific government weather information.</p>
+    </article>
+    <article class="source">
+      <div class="source-header"><h2>Open-Meteo</h2></div>
+      <p><strong>What it does:</strong> Retrieves a multi-model hourly and seven-day forecast, including temperature, wind, humidity, rain probability, and weather conditions.</p>
+      <p><strong>Why it is useful:</strong> It offers consistent global forecast coverage and a useful alternate view when the NWS endpoint is unavailable or you want to compare conditions.</p>
+    </article>
+    <article class="source">
+      <div class="source-header"><h2>Realistic Preview</h2></div>
+      <p><strong>What it does:</strong> Creates clearly labeled illustrative forecasts based on location, season, latitude, longitude, and broad climate patterns.</p>
+      <p><strong>Why it is useful:</strong> It keeps the app layout and daily/hourly experience usable when live weather networking is blocked or unavailable. It is not a live forecast and should not be used for safety decisions.</p>
+    </article>
+  </section>
+  <footer class="footer">Always follow official NWS alerts and local emergency guidance during severe weather.</footer>
+</main>
+</body>
+</html>
