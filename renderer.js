@@ -321,8 +321,8 @@ async function geocode(query) {
     // Continue to the built-in fallback.
   }
 
-  if (/arvada/i.test(query) || /\b80004\b|\b80002\b|\b80005\b|\b80007\b/.test(query)) {
-    return { lat: 39.802764, lon: -105.087484, name: "Arvada, CO" };
+  if (/kansas city/i.test(query) || /\b641\d{2}\b/.test(query)) {
+    return { lat: 39.099727, lon: -94.578567, name: "Kansas City, MO" };
   }
   const normalizedQuery = query.trim().toLowerCase();
   const localMatch = usCitySuggestions.find((item) => item.name.toLowerCase() === normalizedQuery)
@@ -336,6 +336,7 @@ let suggestions = [];
 let activeSuggestion = -1;
 
 const usCitySuggestions = [
+  { name: "Kansas City, MO", detail: "Missouri · US", lat: 39.0997, lon: -94.5786 },
   { name: "Denver, CO", detail: "Colorado · US", lat: 39.7392, lon: -104.9903 },
   { name: "Arvada, CO", detail: "Colorado · US", lat: 39.8028, lon: -105.0875 },
   { name: "Boulder, CO", detail: "Colorado · US", lat: 40.0150, lon: -105.2705 },
@@ -864,6 +865,7 @@ function openMeteoDescription(code) {
 }
 
 const knownMajorRoads = {
+  "kansas city, mo": ["I-70", "I-35", "I-435", "I-29", "US-71"],
   "arvada, co": ["I-70", "I-25", "US-36", "CO-93"],
   "denver, co": ["I-25", "I-70", "I-225", "US-36"],
   "boulder, co": ["US-36", "CO-119", "CO-93"],
