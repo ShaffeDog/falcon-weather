@@ -496,6 +496,42 @@ function dateKey(dateValue) {
   return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
 }
 
+function moonPhase(dateValue) {
+  const date = new Date(dateValue);
+  if (Number.isNaN(date.getTime())) return { name: "Moon", icon: "🌙" };
+
+  const julianDate = date.getTime() / 86400000 + 2440587.5;
+  const synodicAge = ((julianDate - 2451550.1) / 29.530588853) % 1;
+  const cycle = synodicAge < 0 ? synodicAge + 1 : synodicAge;
+  const phaseIndex = Math.floor(cycle * 8 + 0.5) % 8;
+  const phases = [
+    { name: "New Moon", icon: "🌑" },
+    { name: "Waxing Crescent", icon: "🌒" },
+    { name: "First Quarter", icon: "🌓" },
+    { name: "Waxing Gibbous", icon: "🌔" },
+    { name: "Full Moon", icon: "🌕" },
+    { name: "Waning Gibbous", icon: "🌖" },
+    { name: "Last Quarter", icon: "🌗" },
+    { name: "Waning Crescent", icon: "🌘" },
+  ];
+  return phases[phaseIndex];
+}
+
+function updateWeatherMeta() {
+  const now = new Date();
+  const dateLabel = now.toLocaleDateString([], {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+  const timeLabel = now.toLocaleTimeString([], {
+    hour: "numeric",
+    minute: "2-digit",
+  });
+  $("weatherMeta").textContent = `${dateLabel} · ${timeLabel}`;
+}
+
 function windNumber(period) {
   const match = String(period.windSpeed || "").match(/[\d.]+/);
   return match ? Number(match[0]) : 0;
@@ -556,6 +592,7 @@ function renderDayDetails(day, hourlyPeriods) {
   const dayKey = dateKey(day.startTime);
   const periods = hourlyPeriods.filter((period) => dateKey(period.startTime) === dayKey);
   const best = findBestOutdoorWindow(hourlyPeriods, day.startTime);
+  const moon = moonPhase(day.startTime);
 
   const hours = periods.map((period) => {
     const date = new Date(period.startTime);
@@ -579,6 +616,7 @@ function renderDayDetails(day, hourlyPeriods) {
     : null;
 
   return `<div class="day-details">
+    <div class="outdoor"><div><span class="label">MOON PHASE</span><strong>${moon.icon} ${escapeHtml(moon.name)}</strong></div></div>
     <div class="outdoor"><div><span class="label">BEST TIME OUTSIDE</span><strong>${escapeHtml(windowLabel)}</strong></div>
       ${rain == null ? "" : `<div class="outdoor-facts"><span>${rain}% rain chance</span>${wind == null ? "" : `<span>${Math.round(wind)} mph wind</span>`}</div>`}
     </div>
@@ -636,6 +674,7 @@ function renderRecommendations(current) {
 
 function render() {
   if (!state.hourly?.properties?.periods?.length) return;
+  updateWeatherMeta();
   $("forecastSource").textContent = state.preview
     ? "REALISTIC WEATHER PREVIEW"
     : state.source === "open-meteo"
@@ -691,6 +730,7 @@ function render() {
     const date = new Date(day.startTime);
     const name = date.toLocaleDateString([], { weekday: "short" });
     const dateLabel = date.toLocaleDateString([], { month: "short", day: "numeric" });
+    const moon = moonPhase(day.startTime);
     const lowTemp = night ? bestTemperature(night) : "--";
     const key = dateKey(day.startTime);
     if (state.selectedDay === undefined) state.selectedDay = dateKey(days[0].day.startTime);
@@ -698,7 +738,7 @@ function render() {
     const best = findBestOutdoorWindow(hourlyPeriods, day.startTime);
     return `<div class="day-wrap${expanded ? " expanded" : ""}">
       <button class="day" type="button" data-day="${key}" aria-expanded="${expanded}">
-        <span><strong>${escapeHtml(name)}</strong><small>${escapeHtml(dateLabel)}</small></span>
+        <span><strong>${escapeHtml(name)}</strong><small>${escapeHtml(dateLabel)} · ${moon.icon} ${escapeHtml(moon.name)}</small></span>
         <span title="${escapeHtml(day.shortForecast)}">${weatherIcon(day.shortForecast)}</span>
         <span>${escapeHtml(day.shortForecast)}${night ? ` / ${escapeHtml(night.shortForecast)}` : ""}</span>
         <span class="day-end"><strong>${temperature(day.temperature, day.temperatureUnit || "F")} <span class="muted">${lowTemp}</span></strong><small>${escapeHtml(formatWindow(best?.window))}</small></span>
@@ -1146,6 +1186,8 @@ document.querySelectorAll("[data-source]").forEach((button) => {
 
 window.addEventListener("load", () => {
   searchPlace();
+  updateWeatherMeta();
+  window.setInterval(updateWeatherMeta, 30 * 1000);
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   }
